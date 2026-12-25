@@ -215,7 +215,7 @@ ha-card.in-box { padding-top:10px; }   /* the header is the box's */
 .lb { position:relative; ${LABEL} }
 .lb::after { content:''; position:absolute; left:0; right:0; bottom:-3px; border-top:${LINE}; }
 .r { text-align:right; }
-@media (hover:hover) { .ro:hover { background:${mix(4)}; } .hdr .m[data-t]:hover, .hdr .m[data-t]:hover * { color:var(--primary-text-color) !important; } }
+@media (hover:hover) { .ro[data-e]:hover { background:${mix(4)}; } .up[data-e]:hover { filter:brightness(1.3); } .hdr .m[data-t]:hover, .hdr .m[data-t]:hover * { color:var(--primary-text-color) !important; } }
 `;
   const BAR_CSS = `
 .br { font-size:11px; color:var(--secondary-text-color); font-variant-numeric:tabular-nums; }
@@ -711,7 +711,7 @@ ha-expansion-panel { --expansion-panel-summary-padding:0 8px; --expansion-panel-
 .wr { margin-top:8px; flex:1; display:flex; flex-direction:column; justify-content:space-around; }   /* beside a taller card the rows spread */
 .wl { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; column-gap:10px; padding:5px 4px; font-size:13px; color:var(--primary-text-color); }
 .wl + .wl { border-top:${LINE}; }
-.nm { overflow-wrap:anywhere; } .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:8px; vertical-align:1px; }
+.nm { display:flex; align-items:center; gap:8px; } .nm span { min-width:0; overflow-wrap:anywhere; } .dot { flex:none; width:8px; height:8px; border-radius:50%; }
 .k { font-size:18px; font-weight:300; font-variant-numeric:tabular-nums; } .k small { font-size:11px; color:var(--secondary-text-color); margin-left:3px; }
 .pill { font-size:11px; color:var(--secondary-text-color); } .pill.bad { color:${RED}; }
 .tgl { font-size:12px; padding:5px 11px; border-radius:999px; background:${mix(6)}; color:var(--secondary-text-color); }
@@ -736,7 +736,7 @@ ha-expansion-panel { --expansion-panel-summary-padding:0 8px; --expansion-panel-
       const known = W.some(w => w.n !== null), sum = W.reduce((a, w) => a + (w.n || 0), 0), down = W.some(w => w.need && !w.on), live = W.some(w => w.on);
       const word = on => (on === null ? '–' : T(on ? 'on' : 'off'));
       const guests = W.filter(w => w.may && /guest|gast|invit|visit|ospit|besök/i.test(w.name)).map(w => T('guest', {s: word(w.on)}));
-      const rows = W.map(w => `<div class="wl ro"${DATA(w.clients || w.toggle)}><span class="nm"><i class="dot" style="background:${w.c}"></i>${esc(w.name)}</span>`
+      const rows = W.map(w => `<div class="wl ro"${DATA(w.clients || w.toggle)}><span class="nm"><i class="dot" style="background:${w.c}"></i><span>${esc(w.name)}</span></span>`
         + `<span class="k">${w.n === null ? '–' : fmtNum(h, w.n)}<small>${esc(T('clients'))}</small></span>`
         + (w.may && w.toggle && w.on !== null
           ? `<span class="tgl${w.on ? ' on' : ''}" data-t="${esc(w.toggle)}" role="switch" aria-checked="${w.on}" tabindex="0" title="${esc(T(w.on ? 'turnOff' : 'turnOn', {n: w.name}))}">${esc(word(w.on))}</span>`
