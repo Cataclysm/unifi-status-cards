@@ -1,0 +1,14 @@
+{
+  "name": "unifi-status-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Home Assistant dashboard cards for a UniFi network: devices, Wi-Fi networks and internet latency",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test-cards.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
