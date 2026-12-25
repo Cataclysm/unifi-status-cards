@@ -25,7 +25,7 @@ They use the entities of Home Assistant's own
 
 All three work without configuration, whatever your entities are called and whatever language Home Assistant runs in. An
 unreachable device or controller is shown as offline, never with its last numbers. English and German texts are built in;
-other languages use English. One JavaScript file, no build step.
+other languages use English. Visual editors for every option. One JavaScript file, no build step.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
